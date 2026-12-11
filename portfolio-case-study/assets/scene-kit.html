@@ -1,0 +1,249 @@
+<!doctype html>
+<!--
+  C.U.there scene kit (worked example). To reuse:
+  - put screens in ./scr (d_* desktop 1440x900@2x, m_* phone 390x844@3x, t_* tablet 834x1194@2x, card0-3 element captures, fullpage @1x)
+  - run scripts/gobo.py gobo.svg here (also writes grain.svg)
+  - swap the @font-face paths/families and the brand colours (#FFE03A sun, #2F54EB blue, #A65CF2 violet, #14163C ink, #FFF9EE cream)
+  - each <div class="scene" id="sN"> is one image; class "s10" = 16:10, otherwise 16:9
+-->
+
+<html lang="en"><head><meta charset="utf-8"><title>C.U.there scenes</title>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:'Instrument Sans';src:url(node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2) format('woff2');font-weight:400 700}
+@font-face{font-family:'Geist Mono';src:url(node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+body{margin:0;background:#222;display:flex;flex-direction:column;gap:40px;padding:40px;-webkit-font-smoothing:antialiased}
+.scene{position:relative;overflow:hidden;width:1440px;height:810px;flex:none;isolation:isolate}
+.s10{height:900px}
+.scene::after{content:'';position:absolute;inset:0;background:url(grain.svg);opacity:.09;mix-blend-mode:overlay;pointer-events:none;z-index:50}
+.studio{background:radial-gradient(120% 100% at 26% 12%,#FFF4B8 0%,#FFE449 30%,#F6CD22 68%,#E2B406 100%)}
+.studio .floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(255,236,120,0) 0%,rgba(255,240,150,.35) 8%,rgba(170,118,0,.10) 60%,rgba(140,92,0,.22) 100%)}
+.gobo{position:absolute;left:-4%;top:-6%;width:112%;mix-blend-mode:multiply;opacity:.2;pointer-events:none;z-index:0}
+.gobo.top{z-index:40;opacity:.05}
+.scene>*:not(.gobo):not(.floor):not(.panel){z-index:5}
+.horizon{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(255,245,190,0),rgba(255,246,200,.7) 30%,rgba(255,246,200,.7) 70%,rgba(255,245,190,0));filter:blur(1px)}
+.wall-floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#EDC212 0%,#E7BA0C 40%,#D9AC04 100%)}
+.gobo.soft{opacity:.12}
+.abs{position:absolute}
+.cshadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(92,58,0,.55),rgba(92,58,0,.22) 55%,rgba(92,58,0,0));filter:blur(2px)}
+.cast{position:absolute;background:linear-gradient(90deg,rgba(110,72,0,.28),rgba(110,72,0,0));filter:blur(18px);transform-origin:left bottom}
+/* MacBook */
+.mac{position:absolute;width:var(--w)}
+.mac .lid{position:relative;background:#09090b;border-radius:calc(var(--w)*.034) calc(var(--w)*.034) calc(var(--w)*.01) calc(var(--w)*.01);padding:calc(var(--w)*.022) calc(var(--w)*.022) calc(var(--w)*.03);box-shadow:inset 0 0 0 calc(var(--w)*.0018) #3a3b40,0 0 0 calc(var(--w)*.0014) #bfc2c7,0 0 0 calc(var(--w)*.0026) #6c6f75}
+.mac .lid .scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:calc(var(--w)*.006)}
+.mac .lid img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mac .notch{position:absolute;top:calc(var(--w)*.022);left:50%;width:calc(var(--w)*.1);height:calc(var(--w)*.017);transform:translateX(-50%);background:#09090b;border-radius:0 0 calc(var(--w)*.008) calc(var(--w)*.008);z-index:2}
+.mac .base{position:relative;height:calc(var(--w)*.032);box-shadow:inset 0 calc(var(--w)*.002) 0 rgba(255,255,255,.9),0 calc(var(--w)*.004) calc(var(--w)*.006) rgba(60,40,0,.25);margin:0 -6.5%;background:linear-gradient(180deg,#f4f5f7 0,#d6d9dd 16%,#b3b6bc 62%,#81848a 100%);border-radius:calc(var(--w)*.003) calc(var(--w)*.003) 50% 50%/calc(var(--w)*.003) calc(var(--w)*.003) 100% 100%}
+.mac .base::before{content:'';position:absolute;left:6.2%;right:6.2%;top:0;height:16%;background:linear-gradient(#1c1d20,#5b5e63)}
+.mac .base::after{content:'';position:absolute;left:50%;top:16%;width:13%;height:42%;transform:translateX(-50%);background:linear-gradient(#9c9fa5,#c8cbd0);border-radius:0 0 calc(var(--w)*.006) calc(var(--w)*.006)}
+/* Studio display */
+.mon{position:absolute;width:var(--w)}
+.mon .fr{position:relative;z-index:2;background:#09090b;padding:calc(var(--w)*.02);border-radius:calc(var(--w)*.014);box-shadow:0 0 0 calc(var(--w)*.0035) #c9ccd0,0 0 0 calc(var(--w)*.006) #8a8d93}
+.mon .scr{aspect-ratio:16/9;overflow:hidden;border-radius:calc(var(--w)*.002)}
+.mon img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mon .neck{position:absolute;left:50%;transform:translateX(-50%);top:70%;width:24%;height:calc(var(--w)*.3);background:linear-gradient(180deg,#a9acb2 0%,#d3d6da 30%,#dfe1e4 100%);box-shadow:inset 1px 0 0 rgba(255,255,255,.7),inset -1px 0 0 rgba(0,0,0,.12);z-index:1}
+.mon .foot{position:absolute;left:50%;transform:translateX(-50%);top:calc(70% + var(--w)*.3);width:34%;height:calc(var(--w)*.012);background:linear-gradient(180deg,#f2f3f5,#c3c6cb 70%,#8e9197);border-radius:0 0 calc(var(--w)*.006) calc(var(--w)*.006);z-index:1}
+.mon .foot::before{content:'';position:absolute;left:3%;right:3%;bottom:100%;height:calc(var(--w)*.016);background:linear-gradient(180deg,#c9ccd1,#eceef0);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+/* iPhone */
+.phone{position:absolute;width:var(--w);padding:calc(var(--w)*.016);border-radius:calc(var(--w)*.175);background:linear-gradient(140deg,#5b5e64 0%,#e2e4e7 12%,#8d9096 30%,#3f4247 52%,#b9bcc1 78%,#666a70 100%)}
+.phone .bz{position:relative;background:#030304;border-radius:calc(var(--w)*.16);padding:calc(var(--w)*.04)}
+.phone .scr{position:relative;aspect-ratio:390/844;overflow:hidden;border-radius:calc(var(--w)*.125);background:#FFF9EE}
+.phone .scr img{position:absolute;left:0;bottom:0;width:100%;height:94.4%;object-fit:cover;object-position:top}
+.sb{position:absolute;left:0;right:0;top:0;height:5.6%;display:flex;align-items:center;justify-content:space-between;padding:0 8.5% 0 11%;box-sizing:border-box;font:600 calc(var(--w)*.041) 'Instrument Sans',sans-serif;color:#0c0d10;background:#FFF9EE;z-index:2}
+.sb svg{height:calc(var(--w)*.034);width:auto}
+.phone .di{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--w)*.067);width:calc(var(--w)*.3);height:calc(var(--w)*.088);border-radius:999px;background:#000;z-index:3}
+.phone::before{content:'';position:absolute;right:calc(var(--w)*-.009);top:26%;width:calc(var(--w)*.012);height:12%;border-radius:2px;background:linear-gradient(90deg,#7c7f85,#c9ccd0)}
+.phone::after{content:'';position:absolute;left:calc(var(--w)*-.009);top:20%;width:calc(var(--w)*.012);height:7%;border-radius:2px;background:linear-gradient(90deg,#c9ccd0,#7c7f85);box-shadow:0 calc(var(--w)*.2) 0 #9a9da3}
+/* iPad */
+.tab{position:absolute;width:var(--w);padding:calc(var(--w)*.006);border-radius:calc(var(--w)*.075);background:linear-gradient(140deg,#8d9096,#e6e8ea 30%,#9a9da3 60%,#cfd2d6)}
+.tab .bz{background:#050506;border-radius:calc(var(--w)*.07);padding:calc(var(--w)*.04)}
+.tab .scr{position:relative;aspect-ratio:834/1194;overflow:hidden;border-radius:calc(var(--w)*.03);background:#FFF9EE}
+.tab .scr img{position:absolute;left:0;bottom:0;width:100%;height:97.6%;object-fit:cover;object-position:top}
+.tab .sb{height:2.4%;padding:0 5%;font-size:calc(var(--w)*.022)}
+.tab .sb svg{height:calc(var(--w)*.018)}
+/* panels */
+.panel{position:absolute;inset:0}
+.lbl{font:500 13px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+</style></head><body>
+
+<!-- reusable status bar icons -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M31 3.2a10 10 0 0 1 13 0l-1.6 1.7a7.6 7.6 0 0 0-9.8 0zM33.6 6a6 6 0 0 1 7.8 0l-1.6 1.7a3.6 3.6 0 0 0-4.6 0zM37.5 11.3 35.8 9.5a2.4 2.4 0 0 1 3.4 0z"/><rect x="49.5" y=".5" width="16" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="51.2" y="2.2" width="12.6" height="7.6" rx="2"/><path d="M66.8 4.2v3.6a2 2 0 0 0 0-3.6z" opacity=".45"/></g></symbol>
+</defs></svg>
+
+<!-- S0 COVER 4:3 -->
+<div class="scene studio" id="s0" style="height:1080px">
+  <img class="gobo" src="gobo.svg" alt="" style="width:140%;left:-20%;top:-4%">
+  <div class="wall-floor" style="top:76%"></div>
+  <div class="horizon" style="top:76%"></div>
+  <div class="cshadow" style="left:110px;top:806px;width:1080px;height:42px"></div>
+  <div class="mac" style="--w:980px;left:150px;top:190px">
+    <div class="lid"><div class="notch"></div><div class="scr"><img src="scr/d_hero.png" alt=""></div></div>
+    <div class="base"></div>
+  </div>
+  <div class="cast" style="left:1120px;top:700px;width:380px;height:200px;transform:skewX(-50deg)"></div>
+  <div class="cshadow" style="left:1012px;top:948px;width:310px;height:34px"></div>
+  <div class="phone" style="--w:290px;left:1030px;top:356px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_hero.png" alt=""></div><div class="di"></div></div></div>
+  <img class="gobo top" src="gobo.svg" alt="" style="width:140%;left:-20%;top:-4%">
+</div>
+
+<!-- S1 HERO -->
+<div class="scene studio" id="s1">
+  <img class="gobo" src="gobo.svg" alt="">
+  <div class="wall-floor" style="top:78%"></div>
+  <div class="horizon" style="top:78%"></div>
+  <div class="cast" style="left:1095px;top:560px;width:420px;height:180px;transform:skewX(-50deg)"></div>
+  <div class="cshadow" style="left:130px;top:626px;width:1040px;height:38px"></div>
+  <div class="mac" style="--w:880px;left:190px;top:52px">
+    <div class="lid"><div class="notch"></div><div class="scr"><img src="scr/d_hero.png" alt=""></div></div>
+    <div class="base"></div>
+  </div>
+  <div class="cshadow" style="left:1028px;top:733px;width:290px;height:34px;opacity:.95"></div>
+  <div class="phone" style="--w:262px;left:1042px;top:192px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_hero.png" alt=""></div><div class="di"></div></div></div>
+  <img class="gobo top" src="gobo.svg" alt="">
+</div>
+
+<!-- S2 BEFORE / AFTER -->
+<div class="scene" id="s2" style="background:radial-gradient(90% 90% at 60% 20%,#2a2f74 0%,#171a45 50%,#0c0e28 100%)">
+  <div class="cshadow" style="left:70px;top:612px;width:640px;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))"></div>
+  <div class="mac" style="--w:600px;left:90px;top:226px;filter:saturate(.55) brightness(.78)">
+    <div class="lid"><div class="notch"></div><div class="scr"><img src="scr/before.png" alt=""></div></div>
+    <div class="base"></div>
+    <div class="lbl" style="margin-top:34px;color:rgba(255,249,238,.6)">Before</div>
+  </div>
+  <div class="cshadow" style="left:540px;top:636px;width:860px;height:34px;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0))"></div>
+  <div class="mac" style="--w:760px;left:590px;top:136px">
+    <div class="lid"><div class="notch"></div><div class="scr"><img src="scr/d_hero.png" alt=""></div></div>
+    <div class="base"></div>
+    <div class="lbl" style="margin-top:34px;color:#FFE03A">After</div>
+  </div>
+</div>
+
+<!-- S3 STATEMENT (16:10) -->
+<div class="scene s10" id="s3" style="background:radial-gradient(80% 70% at 30% 0%,#2c3176 0%,#14163C 60%,#0d0f2c 100%)">
+  <div class="mac" style="--w:1560px;left:150px;top:96px">
+    <div class="lid"><div class="notch"></div><div class="scr"><img src="scr/d_problem_lit.png" alt=""></div></div>
+    <div class="base"></div>
+  </div>
+</div>
+
+<!-- S4 EXPLODED STACK (16:10) -->
+<div class="scene s10" id="s4" style="background:radial-gradient(100% 90% at 30% 10%,#F6F3FF 0%,#E6DEFF 45%,#C9BBF8 100%)">
+  <div style="position:absolute;left:50%;top:50%;width:860px;height:356px;margin:-178px 0 0 -430px;transform:perspective(3600px) rotateX(52deg) rotateZ(-30deg) translate(20px,60px);transform-style:preserve-3d">
+    <div style="position:absolute;inset:0;transform:translateZ(0px) translateY(240px);border-radius:28px;overflow:hidden;box-shadow:0 60px 90px rgba(60,30,140,.26),0 0 0 1px rgba(255,255,255,.5)"><img src="scr/card3.png" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+    <div style="position:absolute;inset:0;transform:translateZ(140px) translateY(160px);border-radius:28px;overflow:hidden;box-shadow:0 60px 90px rgba(60,30,140,.26),0 0 0 1px rgba(255,255,255,.5)"><img src="scr/card2.png" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+    <div style="position:absolute;inset:0;transform:translateZ(280px) translateY(80px);border-radius:28px;overflow:hidden;box-shadow:0 60px 90px rgba(60,30,140,.26),0 0 0 1px rgba(255,255,255,.5)"><img src="scr/card1.png" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+    <div style="position:absolute;inset:0;transform:translateZ(420px) translateY(0px);border-radius:28px;overflow:hidden;box-shadow:0 60px 90px rgba(60,30,140,.26),0 0 0 1px rgba(255,255,255,.5)"><img src="scr/card0.png" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+  </div>
+</div>
+
+<!-- S5 IMPACT PHONES (16:10) -->
+<div class="scene s10" id="s5" style="background:radial-gradient(80% 80% at 50% 20%,#2a2e70 0%,#14163C 55%,#0c0e2a 100%)">
+  <div class="phone" style="--w:300px;left:250px;top:170px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_impact.png" alt=""></div><div class="di"></div></div></div>
+  <div class="phone" style="--w:300px;left:570px;top:80px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_photo.png" alt=""></div><div class="di"></div></div></div>
+  <div class="phone" style="--w:300px;left:890px;top:170px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_ladder.png" alt=""></div><div class="di"></div></div></div>
+</div>
+
+<!-- S6 ONE ACTION (16:10) -->
+<div class="scene s10" id="s6" style="background:radial-gradient(90% 80% at 50% 10%,#4a6cff 0%,#2F54EB 45%,#2240c4 100%)">
+  <div class="phone" style="--w:262px;left:96px;top:230px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_hero.png" alt=""></div><div class="di"></div></div></div>
+  <div class="phone" style="--w:262px;left:418px;top:120px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_stats.png" alt=""></div><div class="di"></div></div></div>
+  <div class="phone" style="--w:262px;left:740px;top:200px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_impact.png" alt=""></div><div class="di"></div></div></div>
+  <div class="phone" style="--w:262px;left:1062px;top:90px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_cta.png" alt=""></div><div class="di"></div></div></div>
+</div>
+
+<!-- S7 PAGE CASCADE -->
+<div class="scene" id="s7" style="background:radial-gradient(100% 100% at 30% 0%,#FFFDF6 0%,#F6EEDC 60%,#EADFC4 100%)">
+  <div style="position:absolute;left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;transform:perspective(3000px) rotateX(38deg) rotateZ(-22deg);transform-style:preserve-3d">
+    <div id="cols" style="position:absolute;left:150px;top:-40px;display:flex;gap:56px;align-items:flex-start"></div>
+  </div>
+</div>
+
+<!-- S8 STUDIO DISPLAY ON FLUTED WALL (16:10) -->
+<div class="scene s10" id="s8" style="background:#F2C823">
+  <div style="position:absolute;left:0;right:0;top:0;height:74%;background:repeating-linear-gradient(90deg,#DDAE03 0px,#F3CB2A 8px,#FFE46A 20px,#FFEA86 26px,#F9D640 38px,#E3B60A 50px,#C99800 54px,#B88A00 56px)"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:74%;background:radial-gradient(90% 120% at 30% 10%,rgba(255,255,230,.35),rgba(255,255,255,0) 50%,rgba(110,70,0,.25) 100%)"></div>
+  <img class="gobo" src="gobo.svg" alt="" style="left:-20%;top:-16%;width:130%;opacity:.24">
+  <div class="wall-floor" style="top:74%;background:linear-gradient(180deg,#F5D034 0%,#EDC216 18%,#DDAE04 100%)"></div>
+  <div class="horizon" style="top:74%"></div>
+  <div class="cshadow" style="left:500px;top:736px;width:440px;height:30px"></div>
+  <div class="mon" style="--w:1000px;left:220px;top:30px"><div class="fr"><div class="scr"><img src="scr/d_impact_m.png" alt=""></div></div><div class="neck"></div><div class="foot"></div></div>
+  <img class="gobo top" src="gobo.svg" alt="" style="left:-20%;top:-16%;width:130%">
+</div>
+
+<!-- S9 DESIGN SYSTEM (16:10) -->
+<div class="scene s10" id="s9" style="background:radial-gradient(90% 90% at 20% 0%,#23276a 0%,#14163C 55%,#0d0f2c 100%);color:#FFF9EE;font-family:'Instrument Sans',sans-serif">
+  <div style="position:absolute;left:80px;top:80px;right:80px;bottom:80px;display:grid;grid-template-columns:520px 1fr;gap:72px">
+    <div style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div class="lbl" style="color:rgba(255,249,238,.6)">C.U.there — Design system</div>
+        <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:200px;line-height:.8;letter-spacing:-.055em;margin-top:40px">Aa</div>
+        <div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:46px;line-height:.95;letter-spacing:-.04em;margin-top:28px">Real friends,<br>real <span style="background:linear-gradient(transparent 60%,#FFE03A 60%,#FFE03A 92%,transparent 92%);color:#FFF9EE">moments</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,249,238,.22);padding-top:10px"><span style="font-family:'Bricolage Grotesque';font-weight:700;font-size:26px;letter-spacing:-.03em">Bricolage Grotesque</span><span class="lbl" style="color:rgba(255,249,238,.6);align-self:center">Display 104 / −4.5%</span></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,249,238,.22);padding-top:10px"><span style="font-size:22px">Instrument Sans</span><span class="lbl" style="color:rgba(255,249,238,.6);align-self:center">Body 18 / 1.55</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;height:330px">
+        <div style="background:#FFE03A;color:#14163C;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-family:'Bricolage Grotesque';font-size:24px">Sun</b><span class="lbl" style="font-size:11px;margin-top:6px">#FFE03A</span><span class="lbl" style="font-size:11px;opacity:.7">Action</span></div>
+        <div style="background:#2F54EB;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-family:'Bricolage Grotesque';font-size:24px">Blue</b><span class="lbl" style="font-size:11px;margin-top:6px">#2F54EB</span><span class="lbl" style="font-size:11px;opacity:.7">Ask</span></div>
+        <div style="background:#A65CF2;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-family:'Bricolage Grotesque';font-size:24px">Violet</b><span class="lbl" style="font-size:11px;margin-top:6px">#A65CF2</span><span class="lbl" style="font-size:11px;opacity:.7">Play</span></div>
+        <div style="background:#14163C;box-shadow:inset 0 0 0 1.5px rgba(255,249,238,.28);border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-family:'Bricolage Grotesque';font-size:24px">Ink</b><span class="lbl" style="font-size:11px;margin-top:6px">#14163C</span><span class="lbl" style="font-size:11px;opacity:.7">Text</span></div>
+        <div style="background:#FFF9EE;color:#14163C;border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-family:'Bricolage Grotesque';font-size:24px">Cream</b><span class="lbl" style="font-size:11px;margin-top:6px">#FFF9EE</span><span class="lbl" style="font-size:11px;opacity:.7">Ground</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+        <div style="background:#E9E3FF;color:#14163C;border-radius:14px;padding:12px 14px" class="lbl">#E9E3FF</div><div style="background:#DDEEFB;color:#14163C;border-radius:14px;padding:12px 14px" class="lbl">#DDEEFB</div><div style="background:#EEF3DA;color:#14163C;border-radius:14px;padding:12px 14px" class="lbl">#EEF3DA</div><div style="background:#F8E3DC;color:#14163C;border-radius:14px;padding:12px 14px" class="lbl">#F8E3DC</div>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:240px 1fr;gap:28px;margin-top:22px;border-top:1px solid rgba(255,249,238,.22);padding-top:22px">
+        <svg viewBox="0 0 200 200" width="240" height="240" fill="none" style="align-self:start"><rect x=".5" y=".5" width="199" height="199" stroke="rgba(255,249,238,.18)"/><path d="M0 100H200M100 0V200" stroke="rgba(255,249,238,.08)"/><path d="M10 190 C 38.8 10, 64 10, 190 10" stroke="#FFE03A" stroke-width="3.5"/><circle cx="10" cy="190" r="5" fill="#FFF9EE"/><circle cx="190" cy="10" r="5" fill="#FFF9EE"/></svg>
+        <div style="display:flex;flex-direction:column;justify-content:space-between">
+          <div><div class="lbl" style="color:rgba(255,249,238,.6)">Motion</div><div style="font-size:20px;margin-top:8px">cubic-bezier(.16, 1, .3, 1)</div><div style="font-size:16px;color:rgba(255,249,238,.7);margin-top:6px;line-height:1.5">Rise 48px from a 14px blur, 1.4s.<br>Scroll effects scrubbed to the viewport.</div></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#FFE03A;color:#14163C;font-weight:600;font-size:15px">Request investor deck <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:999px;border:1.5px solid #FFF9EE;font-weight:600;font-size:15px">See how it works</span>
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #FFF9EE;font-weight:700">in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S10 STICKER SHEET (16:10) -->
+<div class="scene s10" id="s10" style="background:radial-gradient(110% 100% at 25% 10%,#FFEF8A 0%,#FFDF3C 40%,#F1C515 80%,#E2B300 100%)">
+  <img class="gobo" src="gobo.svg" alt="" style="opacity:.22;left:-12%;top:-20%;width:130%">
+  <div style="position:absolute;left:170px;top:70px;width:1000px;height:740px;transform:rotate(-3deg);background:linear-gradient(160deg,#FFFFFF,#F7F4EC);border-radius:26px;box-shadow:0 2px 3px rgba(90,60,0,.18),0 30px 60px rgba(90,60,0,.22);z-index:5">
+    <div style="position:absolute;inset:22px;border:1.5px dashed rgba(20,22,60,.10);border-radius:16px"></div>
+    <div class="lbl" style="position:absolute;left:44px;bottom:34px;color:rgba(20,22,60,.45);font-size:12px">C.U.there — Sticker set 01</div>
+    <div style="position:absolute;inset:0"><svg viewBox="-8 -8 136 136" style="position:absolute;left:130px;top:120px;width:210px;transform:rotate(-8deg);filter:drop-shadow(0 2px 2px rgba(80,50,0,.22)) drop-shadow(0 10px 14px rgba(80,50,0,.18))"><g fill="#A65CF2" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><path d="M60 6c9 0 9 20 18 22s19-13 26-6-9 19-4 27 22 7 20 17-22 5-25 13 8 21 0 28-17-11-25-11-14 21-24 17 1-21-7-27-25 1-27-9 15-14 14-24-22-11-15-20 19 3 26-6 3-28 13-28z"/></g></svg><svg viewBox="-2 -2 68 64" style="position:absolute;left:430px;top:110px;width:170px;transform:rotate(10deg);filter:drop-shadow(0 2px 2px rgba(80,50,0,.22)) drop-shadow(0 10px 14px rgba(80,50,0,.18))"><g fill="#2F54EB" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><path d="M32 5l7.6 16.4 17.9 2.1-13.2 12.3 3.5 17.7L32 44.6 16.2 53.5l3.5-17.7L6.5 23.5l17.9-2.1z"/></g></svg><svg viewBox="-2 0 68 64" style="position:absolute;left:700px;top:140px;width:160px;transform:rotate(-6deg);filter:drop-shadow(0 2px 2px rgba(80,50,0,.22)) drop-shadow(0 10px 14px rgba(80,50,0,.18))"><g fill="#14163C" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><path d="M32 56S6 41 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 19-26 34-26 34z"/></g></svg><svg viewBox="4 -2 56 66" style="position:absolute;left:170px;top:420px;width:130px;transform:rotate(6deg);filter:drop-shadow(0 2px 2px rgba(80,50,0,.22)) drop-shadow(0 10px 14px rgba(80,50,0,.18))"><g fill="#FFE03A" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><path d="M32 58s18-16 18-31a18 18 0 0 0-36 0c0 15 18 31 18 31z"/><circle cx="32" cy="27" r="6.5" fill="#14163C" stroke="none"/></g></svg><svg viewBox="-6 -6 162 82" style="position:absolute;left:370px;top:440px;width:300px;transform:rotate(-4deg);filter:drop-shadow(0 2px 2px rgba(80,50,0,.22)) drop-shadow(0 10px 14px rgba(80,50,0,.18))"><path d="M4 22c22-14 44-16 50 2s-22 30-6 34 30-38 54-30 18 30 40 20" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M4 22c22-14 44-16 50 2s-22 30-6 34 30-38 54-30 18 30 40 20" fill="none" stroke="#A65CF2" stroke-width="7" stroke-linecap="round"/></svg><svg viewBox="-6 -6 122 72" style="position:absolute;left:690px;top:430px;width:250px;transform:rotate(5deg);filter:drop-shadow(0 2px 2px rgba(80,50,0,.22)) drop-shadow(0 10px 14px rgba(80,50,0,.18))"><path d="M6 20c10 26 34 30 44 14S34 6 24 18s18 36 50 26 28-16 28-16m0 0-14-2m14 2-4 13" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 20c10 26 34 30 44 14S34 6 24 18s18 36 50 26 28-16 28-16m0 0-14-2m14 2-4 13" fill="none" stroke="#2F54EB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div style="position:absolute;inset:0;z-index:6"><svg viewBox="-2 -2 68 64" style="position:absolute;left:1200px;top:640px;width:150px;transform:rotate(24deg);filter:drop-shadow(0 3px 3px rgba(80,50,0,.25)) drop-shadow(0 22px 26px rgba(80,50,0,.22))"><g fill="#FFE03A" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><path d="M32 5l7.6 16.4 17.9 2.1-13.2 12.3 3.5 17.7L32 44.6 16.2 53.5l3.5-17.7L6.5 23.5l17.9-2.1z"/></g></svg></div>
+  <img class="gobo top" src="gobo.svg" alt="" style="opacity:.06;left:-12%;top:-20%;width:130%">
+</div>
+
+<!-- S11 DEVICE FAMILY (16:10) -->
+<div class="scene s10 studio" id="s11">
+  <img class="gobo" src="gobo.svg" alt="">
+  <div class="wall-floor" style="top:80%"></div>
+  <div class="horizon" style="top:80%"></div>
+  <div class="cshadow" style="left:250px;top:722px;width:420px;height:26px"></div>
+  <div class="mon" style="--w:740px;left:96px;top:200px"><div class="fr"><div class="scr"><img src="scr/d_hero.png" alt=""></div></div><div class="neck"></div><div class="foot"></div></div>
+  <div class="cast" style="left:1200px;top:560px;width:280px;height:230px;transform:skewX(-50deg)"></div>
+  <div class="cshadow" style="left:880px;top:776px;width:400px;height:34px"></div>
+  <div class="tab" style="--w:390px;left:890px;top:190px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/t_hero.png" alt=""></div></div></div>
+  <div class="cshadow" style="left:1166px;top:808px;width:220px;height:26px"></div>
+  <div class="phone" style="--w:190px;left:1180px;top:404px"><div class="bz"><div class="scr"><div class="sb"><span>9:41</span><svg><use href="#ic"/></svg></div><img src="scr/m_hero.png" alt=""></div><div class="di"></div></div></div>
+  <img class="gobo top" src="gobo.svg" alt="">
+</div>
+
+<script>
+// page cascade columns from full page
+const cols=document.getElementById('cols'); const n=3; const CW=340;
+const probe=new Image(); probe.onload=()=>{const tot=probe.naturalHeight*1440/probe.naturalWidth; const H=Math.ceil(tot/n);
+for(let i=0;i<n;i++){const d=document.createElement('div');d.style.cssText=`width:${CW}px;height:${Math.round(H*CW/1440)}px;flex:none;overflow:hidden;border-radius:12px;background:#FFF9EE;box-shadow:0 50px 80px rgba(80,55,10,.22),0 0 0 1px rgba(20,22,60,.06);margin-top:${[0,190,70][i]}px`;
+const im=document.createElement('img');im.src='scr/fullpage.png';im.style.cssText=`display:block;width:${CW}px;margin-top:-${Math.round(i*H*CW/1440)}px`;d.appendChild(im);cols.appendChild(d);} document.body.dataset.ready=1;};
+probe.src='scr/fullpage.png';
+</script>
+</body></html>
